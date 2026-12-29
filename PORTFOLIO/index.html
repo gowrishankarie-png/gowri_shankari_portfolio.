@@ -1,0 +1,502 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gowri Shankari E | Portfolio</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<style>
+:root {
+  --bg:#080b18;
+  --card:#11172a;
+  --text:#f4f6ff;
+  --muted:#a7b0ca;
+  --purple:#8b5cf6;
+  --blue:#38bdf8;
+  --border:rgba(255,255,255,.12);
+}
+body.light {
+  --bg:#f4f6ff;
+  --card:#ffffff;
+  --text:#17182e;
+  --muted:#646b80;
+  --border:rgba(0,0,0,.12);
+}
+* {margin:0;padding:0;box-sizing:border-box}
+html {scroll-behavior:smooth;scroll-padding-top:85px}
+body {
+  font-family:'Poppins',sans-serif;
+  background:var(--bg);color:var(--text);
+  line-height:1.7;transition:.3s;
+}
+a {text-decoration:none;color:inherit}
+.container {width:min(1100px,90%);margin:auto}
+section {padding:85px 0}
+header {
+  position:fixed;top:0;width:100%;z-index:100;
+  background:var(--bg);border-bottom:1px solid var(--border)
+}
+nav {height:72px;display:flex;align-items:center;justify-content:space-between}
+.logo {font-size:25px;font-weight:700}
+.logo span {color:var(--blue)}
+.nav-links {display:flex;align-items:center;gap:20px}
+.nav-links a {font-size:13px;color:var(--muted)}
+.nav-links a:hover {color:var(--blue)}
+.nav-actions {display:flex;gap:8px}
+.nav-actions button {
+  background:var(--card);color:var(--text);
+  border:1px solid var(--border);padding:9px 12px;
+  border-radius:9px;cursor:pointer
+}
+#menuBtn {display:none}
+.hero {
+  min-height:100vh;display:flex;align-items:center;
+  padding-top:110px;
+  background:radial-gradient(ellipse at 85% 30%,#8b5cf626,transparent 45%)
+}
+.hero-grid {
+  display:grid;grid-template-columns:1.2fr .8fr;
+  gap:45px;align-items:center
+}
+.badge {
+  display:inline-block;padding:7px 13px;border-radius:30px;
+  border:1px solid var(--border);font-size:12px;
+  background:var(--card);margin-bottom:20px
+}
+.badge i {color:#4ade80;margin-right:7px}
+h1 {font-size:clamp(35px,5vw,58px);line-height:1.2}
+.gradient {
+  background:linear-gradient(90deg,var(--blue),var(--purple));
+  -webkit-background-clip:text;background-clip:text;color:transparent
+}
+.hero h2 {font-size:22px;margin:14px 0}
+p {color:var(--muted)}
+.hero p {max-width:570px}
+.buttons {display:flex;flex-wrap:wrap;gap:12px;margin-top:25px}
+.btn {
+  display:inline-flex;align-items:center;gap:9px;
+  padding:12px 19px;border-radius:9px;font-weight:600;
+  border:1px solid var(--border);transition:.25s
+}
+.btn:hover {transform:translateY(-3px)}
+.primary {background:linear-gradient(100deg,var(--purple),#6251df);color:white;border:0}
+.secondary {background:var(--card)}
+.socials {display:flex;gap:16px;margin-top:24px}
+.socials a {font-size:21px;color:var(--muted)}
+.socials a:hover {color:var(--blue)}
+.profile {
+  width:min(300px,75vw);aspect-ratio:1;margin:auto;
+  border-radius:35%;padding:5px;
+  background:linear-gradient(135deg,var(--blue),var(--purple));
+  animation:float 4s ease-in-out infinite
+}
+.profile-inner {
+  width:100%;height:100%;border-radius:inherit;
+  background:var(--card);display:grid;place-items:center;overflow:hidden
+}
+.profile-inner img {width:100%;height:100%;object-fit:cover}
+.profile-inner i {font-size:100px;color:var(--blue)}
+@keyframes float {50%{transform:translateY(-12px)}}
+.section-title {text-align:center;margin-bottom:38px}
+.section-title small {color:var(--blue);letter-spacing:3px}
+.section-title h2 {font-size:35px;margin-top:5px}
+.about-grid,.contact-grid {
+  display:grid;grid-template-columns:1fr 1fr;gap:22px
+}
+.card {
+  background:var(--card);border:1px solid var(--border);
+  border-radius:15px;padding:24px;transition:.3s
+}
+.card:hover {transform:translateY(-4px)}
+.card h3 {margin-bottom:10px}
+.facts {display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
+.fact {padding:12px;background:var(--bg);border-radius:8px}
+.fact small {display:block;color:var(--muted)}
+.skills-grid,.projects-grid,.cert-grid,.education-grid {
+  display:grid;grid-template-columns:repeat(3,1fr);gap:18px
+}
+.skill-icon {font-size:25px;color:var(--blue);margin-bottom:10px}
+.skill h3 {font-size:17px}
+.bar {height:6px;background:var(--bg);border-radius:10px;margin-top:13px}
+.bar span {
+  display:block;height:100%;width:var(--level);
+  background:linear-gradient(90deg,var(--purple),var(--blue));
+  border-radius:10px
+}
+.project-icon {
+  height:130px;display:grid;place-items:center;
+  background:linear-gradient(135deg,#242b52,#35205a);
+  color:var(--blue);font-size:48px;border-radius:10px;margin-bottom:18px
+}
+.tag-list {display:flex;gap:7px;flex-wrap:wrap;margin:14px 0}
+.tag-list span {
+  font-size:11px;padding:5px 9px;border-radius:6px;
+  background:var(--bg);color:var(--muted)
+}
+.project a,.cert-card a {color:var(--blue);font-size:13px}
+.timeline {max-width:800px;margin:auto}
+.timeline-item {margin-bottom:20px;border-left:2px solid var(--purple);padding-left:25px}
+.timeline-item .date {color:var(--blue);font-size:13px}
+.education-grid .card i,.cert-card>i {font-size:27px;color:var(--blue);margin-bottom:12px}
+.field {margin-bottom:14px}
+.field label {display:block;font-size:13px;margin-bottom:5px}
+.field input,.field textarea {
+  width:100%;padding:12px;background:var(--bg);color:var(--text);
+  border:1px solid var(--border);border-radius:8px;outline:none
+}
+.field textarea {height:120px;resize:vertical}
+.field input:focus,.field textarea:focus {border-color:var(--blue)}
+.form-row {display:grid;grid-template-columns:1fr 1fr;gap:12px}
+button {font-family:inherit}
+footer {
+  text-align:center;padding:25px;
+  border-top:1px solid var(--border);color:var(--muted)
+}
+#topBtn {
+  position:fixed;right:20px;bottom:20px;
+  width:43px;height:43px;border:0;border-radius:10px;
+  background:var(--purple);color:white;cursor:pointer;display:none
+}
+#topBtn.show {display:block}
+.reveal {opacity:0;transform:translateY(18px);transition:.7s}
+.reveal.visible {opacity:1;transform:none}
+
+@media(max-width:850px) {
+  #menuBtn {display:block}
+  .nav-links {
+    display:none;position:absolute;top:72px;left:0;width:100%;
+    padding:20px 5%;background:var(--card);
+    flex-direction:column;align-items:flex-start
+  }
+  .nav-links.open {display:flex}
+  .hero-grid,.about-grid,.contact-grid {grid-template-columns:1fr}
+  .profile {margin:30px auto}
+  .skills-grid,.projects-grid,.cert-grid,.education-grid {grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:550px) {
+  section {padding:60px 0}
+  .skills-grid,.projects-grid,.cert-grid,.education-grid {grid-template-columns:1fr}
+  .section-title h2 {font-size:28px}
+  .form-row {grid-template-columns:1fr}
+}
+</style>
+</head>
+
+<body>
+<header>
+<nav class="container">
+  <a class="logo" href="#home">Gowri<span>.</span></a>
+  <div class="nav-links" id="navLinks">
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#experience">Experience</a>
+    <a href="#education">Education</a>
+    <a href="#certificates">Certificates</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <div class="nav-actions">
+    <button id="themeBtn" aria-label="Toggle theme"><i class="fa-solid fa-sun"></i></button>
+    <button id="menuBtn" aria-label="Open menu"><i class="fa-solid fa-bars"></i></button>
+  </div>
+</nav>
+</header>
+
+<main>
+<section class="hero" id="home">
+<div class="container hero-grid">
+  <div>
+    <div class="badge"><i class="fa-solid fa-circle"></i> Open to Internship Opportunities</div>
+    <h1>Hi, I'm <span class="gradient">Gowri Shankari E</span></h1>
+    <h2><span id="typed"></span></h2>
+    <p>Final-year Computer Science and Engineering student passionate about data analysis, Python, Power BI, SQL, and cloud computing. I enjoy transforming data into useful insights and building practical technology solutions.</p>
+    <div class="buttons">
+      <a href="#projects" class="btn primary">View Projects <i class="fa-solid fa-arrow-right"></i></a>
+      <a href="#contact" class="btn secondary">Contact Me <i class="fa-regular fa-envelope"></i></a>
+      <a href="GOWRI.resume.pdf" class="btn secondary" download><i class="fa-solid fa-download"></i> Download Resume</a>
+    </div>
+    <div class="socials">
+      <a href="https://github.com/gowrishankarie-png" target="_blank" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+      <a href="https://www.linkedin.com/in/gowri-shankari-e-1a2699296?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+      <a href="gowrishankarie@gmail.com" aria-label="gmail"><i class="fa-regular fa-envelope"></i></a>
+    </div>
+  </div>
+  <div class="profile">
+    <div class="profile-inner">
+      <!-- Replace profile.jpg with your own photo -->
+      <img src="photo.png" alt="Gowri Shankari" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+      <i class="fa-solid fa-user-graduate" style="display:none"></i>
+    </div>
+  </div>
+</div>
+</section>
+
+<section id="about">
+<div class="container">
+  <div class="section-title"><small>INTRODUCTION</small><h2>About <span class="gradient">Me</span></h2></div>
+  <div class="about-grid">
+    <div class="card">
+      <h3>Who I Am</h3>
+      <p>I am Gowri Shankari E, a final-year B.E. Computer Science and Engineering student at Paavai Engineering College, Namakkal, graduating in 2027. My interests include Data Analytics, Power BI, SQL, Java, and Cloud Computing.</p>
+      <br>
+      <p>I am a quick learner who adapts to new technologies and enjoys exploring different solutions to problems. I am looking for opportunities to apply my skills and gain practical industry experience.</p>
+      <div class="facts">
+        <div class="fact"><small>Degree</small><strong>B.E. CSE</strong></div>
+        <div class="fact"><small>Graduation</small><strong>2027</strong></div>
+        <div class="fact"><small>Primary Interest</small><strong>Data Analytics</strong></div>
+        <div class="fact"><small>Also Interested In</small><strong>Cloud Computing</strong></div>
+      </div>
+    </div>
+    <div class="card">
+      <h3>Career Objective</h3>
+      <p>To begin my career in Data Analytics or Power BI Development, use my technical knowledge to solve real-world problems, and continue developing my skills in databases, visualization, and cloud technologies.</p>
+      <br>
+      <h3>My Strengths</h3>
+      <p><i class="fa-solid fa-check gradient"></i> Quick learner</p>
+      <p><i class="fa-solid fa-check gradient"></i> Adaptable to new technologies</p>
+      <p><i class="fa-solid fa-check gradient"></i> Problem-solving mindset</p>
+      <p><i class="fa-solid fa-check gradient"></i> Willingness to learn and collaborate</p>
+    </div>
+  </div>
+</div>
+</section>
+
+<section id="skills">
+<div class="container">
+  <div class="section-title"><small>MY EXPERTISE</small><h2>Technical <span class="gradient">Skills</span></h2></div>
+  <div class="skills-grid">
+    <div class="card skill"><div class="skill-icon"><i class="fa-brands fa-java"></i></div><h3>Java</h3><p>Programming fundamentals and OOP concepts</p><div class="bar"><span style="--level:70%"></span></div></div>
+    <div class="card skill"><div class="skill-icon"><i class="fab fa-python"></i></div><h3>Python</h3><p>Programming fundamentals and data handling</p><div class="bar"><span style="width: 70%;"></span></div></div>
+    <div class="card skill"><div class="skill-icon"><i class="fa-solid fa-database"></i></div><h3>SQL & MySQL</h3><p>Queries, filtering, joins, and data management</p><div class="bar"><span style="--level:75%"></span></div></div>
+    <div class="card skill"><div class="skill-icon"><i class="fa-solid fa-chart-column"></i></div><h3>Power BI</h3><p>Dashboards, KPIs, and data visualization</p><div class="bar"><span style="--level:80%"></span></div></div>
+    <div class="card skill"><div class="skill-icon"><i class="fa-brands fa-html5"></i></div><h3>HTML & CSS</h3><p>Website structure and styling</p><div class="bar"><span style="--level:70%"></span></div></div>
+    <div class="card skill"><div class="skill-icon"><i class="fa-solid fa-cloud"></i></div><h3>Cloud Computing</h3><p>AWS fundamentals and cloud concepts</p><div class="bar"><span style="--level:65%"></span></div></div>
+    <div class="card skill"><div class="skill-icon"><i class="fa-brands fa-git-alt"></i></div><h3>Git & GitHub</h3><p>Version control fundamentals</p><div class="bar"><span style="--level:60%"></span></div></div>
+    <div class="card skill"><div class="skill-icon"><i class="fa-brands fa-js"></i></div><h3>JavaScript</h3><p>Web interaction fundamentals</p><div class="bar"><span style="--level:55%"></span></div></div>
+  
+  </div>
+</div>
+</section>
+
+<section id="projects">
+<div class="container">
+  <div class="section-title"><small>WHAT I'VE BUILT</small><h2>My <span class="gradient">Projects</span></h2></div>
+  <div class="projects-grid">
+    <article class="card">
+      <div class="project-icon"><i class="fa-solid fa-water"></i></div>
+      <h3>Smart Wastewater Management and Reuse System</h3>
+      <p>A wastewater monitoring and treatment concept that tracks parameters such as pH, turbidity, TDS, BOD, and COD to support safe reuse.</p>
+      <div class="tag-list"><span>Monitoring</span><span>Dashboard</span><span>Water Reuse</span></div>
+      <a href="#contact">Ask about project <i class="fa-solid fa-arrow-right"></i></a>
+    </article>
+    <article class="card">
+      <div class="project-icon"><i class="fa-solid fa-utensils"></i></div>
+      <h3>Smart Meal Recommender</h3>
+      <p>A meal recommendation concept that helps users explore food choices based on preferences such as vegetarian, vegan, fitness, and traditional meals.</p>
+      <div class="tag-list"><span>Recommendations</span><span>Web Development</span></div>
+      <a href="#contact">Ask about project <i class="fa-solid fa-arrow-right"></i></a>
+    </article>
+    <article class="card">
+      <div class="project-icon"><i class="fa-solid fa-palette"></i></div>
+      <h3>Personal Portfolio Website</h3>
+      <p>A responsive website to showcase my skills, projects, education, certificates, and career interests.</p>
+      <div class="tag-list"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
+      <a href="#contact">Ask about project <i class="fa-solid fa-arrow-right"></i></a>
+    </article>
+    <article class="card">
+      <div class="project-icon"><i class="fa-solid fa-store"></i></div>
+      <h3>KarigarAI – Artisan Business Manager</h3>
+      <p>An AI-powered concept to help artisans create product listings and improve their online presentation.</p>
+      <div class="tag-list"><span>AI</span><span>Business</span><span>Digital Tools</span></div>
+      <a href="#contact">Ask about project <i class="fa-solid fa-arrow-right"></i></a>
+    </article>
+  </div>
+</div>
+</section>
+
+<section id="experience">
+<div class="container">
+  <div class="section-title"><small>LEARNING JOURNEY</small><h2>Internships & <span class="gradient">Experience</span></h2></div>
+  <div class="timeline">
+    <div class="timeline-item card">
+      <span class="date">Power BI</span>
+      <h3>Power BI Internship / Training</h3>
+      <p>Practical exposure to dashboard creation, data cleaning with Power Query, KPI visualization, and presenting business insights.</p>
+      <div class="tag-list"><span>Power BI</span><span>Data Visualization</span></div>
+    </div>
+    <div class="timeline-item card">
+      <span class="date">10-Week Virtual Internship</span>
+      <h3>AWS Academy Cloud Virtual Internship</h3>
+      <p>Learning exposure to AWS services, cloud infrastructure, and application deployment concepts.</p>
+      <div class="tag-list"><span>AWS</span><span>Cloud Computing</span></div>
+    </div>
+    <div class="timeline-item card">
+      <span class="date">Cybersecurity</span>
+      <h3>Zscaler Training / Internship</h3>
+      <p>Foundational exposure to cybersecurity, network security, and secure internet access concepts.</p>
+      <div class="tag-list"><span>Cybersecurity</span><span>Network Security</span></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section id="education">
+<div class="container">
+  <div class="section-title"><small>ACADEMIC BACKGROUND</small><h2>My <span class="gradient">Education</span></h2></div>
+  <div class="education-grid">
+    <div class="card"><i class="fa-solid fa-graduation-cap"></i><h3>B.E. Computer Science and Engineering</h3><p>Paavai Engineering College, Namakkal</p><p>Expected Graduation: 2027</p></div>
+    <div class="card"><i class="fa-solid fa-school"></i><h3>Higher Secondary Education</h3><p>Thanappa gounder matric higher secondary school, kerakodahalli,Dharmapuri</p></div>
+    <div class="card"><i class="fa-solid fa-book-open"></i><h3>Secondary Education</h3><p>Thanappa gounder matric higher secondary school, kerakodahalli,Dharmapuri</p></div>
+  </div>
+</div>
+</section>
+
+<section id="certificates">
+<div class="container">
+  <div class="section-title"><small>CONTINUOUS LEARNING</small><h2>My <span class="gradient">Certificates</span></h2></div>
+  <div class="cert-grid">
+    <div class="card cert-card"><i class="fa-solid fa-cloud"></i><h3>AWS Academy Cloud</h3><p>Cloud learning and virtual internship.</p><a href="#" onclick="return false">Add certificate link</a></div>
+    <div class="card cert-card"><i class="fa-solid fa-chart-column"></i><h3>Power BI</h3><p>Dashboard and data visualization training.</p><a href="#" onclick="return false">Add certificate link</a></div>
+    <div class="card cert-card"><i class="fa-solid fa-shield-halved"></i><h3>Zscaler</h3><p>Cybersecurity and network security learning.</p><a href="#" onclick="return false">Add certificate link</a></div>
+  </div>
+</div>
+</section>
+
+<section id="contact">
+<div class="container">
+  <div class="section-title"><small>LET'S CONNECT</small><h2>Contact <span class="gradient">Me</span></h2></div>
+  <div class="contact-grid">
+    <div class="card">
+      <h3>Let's work together</h3>
+      <p>I am open to suitable internships, entry-level opportunities, and projects where I can learn and contribute.</p>
+      <br>
+      <p><i class="fa-regular fa-envelope gradient"></i> gowrishankarie@gmail.com</p>
+      <p><i class="fa-solid fa-location-dot gradient"></i> Tamil Nadu, India</p>
+      <div class="socials">
+        <a href="https://www.linkedin.com/in/gowri-shankari-e-1a2699296?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+        <a href="https://github.com/gowrishankarie-png" target="_blank" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+      </div>
+    </div>
+    <form class="card" id="contactForm">
+      <div class="form-row">
+        <div class="field"><label for="name">Your Name</label><input id="name" name="name" required placeholder="Enter your name"></div>
+        <div class="field"><label for="email">Your Email</label><input id="email" name="email" type="email" required placeholder="Enter your email"></div>
+      </div>
+      <div class="field"><label for="subject">Subject</label><input id="subject" name="subject" required placeholder="Enter subject"></div>
+      <div class="field"><label for="message">Message</label><textarea id="message" name="message" required placeholder="Write your message"></textarea></div>
+      <button class="btn primary" type="submit">Send Message <i class="fa-solid fa-paper-plane"></i></button>
+      <p style="font-size:12px;margin-top:10px">Opens your email application to send the message.</p>
+    </form>
+  </div>
+</div>
+</section>
+</main>
+
+<footer>
+  <p>Designed and developed by Gowri Shankari E</p>
+  <p>© <span id="year"></span> All rights reserved.</p>
+</footer>
+<button id="topBtn" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></button>
+
+<script>
+const $ = selector => document.querySelector(selector);
+
+// Mobile navigation
+$('#menuBtn').addEventListener('click', () => {
+  $('#navLinks').classList.toggle('open');
+});
+document.querySelectorAll('.nav-links a').forEach(link => {
+  link.addEventListener('click', () => $('#navLinks').classList.remove('open'));
+});
+
+// Light and dark theme
+$('#themeBtn').addEventListener('click', () => {
+  document.body.classList.toggle('light');
+  $('#themeBtn').innerHTML = document.body.classList.contains('light')
+    ? '<i class="fa-solid fa-moon"></i>'
+    : '<i class="fa-solid fa-sun"></i>';
+});
+
+// Typing animation
+const roles = [
+  'Aspiring Data Analyst',
+  'Power BI Developer',
+  'Software Engineer',
+  'Cloud Computing Learner'
+];
+let roleIndex = 0;
+let character = 0;
+let deleting = false;
+
+function typeText() {
+  const current = roles[roleIndex];
+  $('#typed').textContent = current.substring(0, character);
+
+  if (!deleting) {
+    character++;
+    if (character > current.length) {
+      deleting = true;
+      setTimeout(typeText, 1200);
+      return;
+    }
+  } else {
+    character--;
+    if (character < 0) {
+      character = 0;
+      deleting = false;
+      roleIndex = (roleIndex + 1) % roles.length;
+    }
+  }
+  setTimeout(typeText, deleting ? 45 : 85);
+}
+typeText();
+
+// Scroll reveal animation
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.12 });
+
+document.querySelectorAll('.card, .section-title').forEach(element => {
+  element.classList.add('reveal');
+  observer.observe(element);
+});
+
+// Back to top
+const topBtn = $('#topBtn');
+window.addEventListener('scroll', () => {
+  topBtn.classList.toggle('show', window.scrollY > 350);
+});
+topBtn.addEventListener('click', () => {
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+
+// Current year
+$('#year').textContent = new Date().getFullYear();
+
+// Contact form: change this to your real email
+$('#contactForm').addEventListener('submit', event => {
+  event.preventDefault();
+  const data = new FormData(event.currentTarget);
+  const recipient = 'your-email@example.com';
+  const subject = encodeURIComponent(data.get('subject'));
+  const body = encodeURIComponent(
+    'Name: ' + data.get('name') +
+    '\nEmail: ' + data.get('email') +
+    '\n\n' + data.get('message')
+  );
+  window.location.href =
+    'mailto:' + recipient + '?subject=' + subject + '&body=' + body;
+});
+</script>
+</body>
+</html>
